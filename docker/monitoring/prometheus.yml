@@ -1,0 +1,20 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: "roadguardian-backend"
+    static_configs:
+      - targets: ["backend:8000"]
+
+  - job_name: "roadguardian-vision"
+    static_configs:
+      - targets: ["ai-vision-inference:8001"]
+
+  - job_name: "roadguardian-orchestrator"
+    static_configs:
+      - targets: ["ai-agent-orchestrator:8002"]
+
+  - job_name: "roadguardian-gateway"
+    static_configs:
+      - targets: ["gateway-nginx:80"]
